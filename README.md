@@ -75,6 +75,7 @@ Once the repository is cloned, each team member must:
 |-------------------|------------------------|----------------------|---------------------|
 | Vedant Joshi      | vjoshi@sfsu.edu        | Desperado1736        | Team Lead           |
 | Ali Coklu         | acoklu@sfsu.edu        | CokluAli             | CokluAli            |
+| Ben Nguyen        | bnguyen33@sfsu.edu     | bnguyen260645        | Developer           |
 | Philip Huang      | phuang@sfsu.edu        | ph-0629              | ph-0629             |
 | [Enter full name] | [Enter SFSU email]     | [Enter GitHub user]  | [Enter GitHub user] |
 | [Enter full name] | [Enter SFSU email]     | [Enter GitHub user]  | [Enter GitHub user] |
