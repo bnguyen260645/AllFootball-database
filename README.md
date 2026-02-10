@@ -91,9 +91,13 @@ Once the repository is cloned, each team member must:
 
 Once brainstormed and approved by the instructor, add your team alias and your project info.
 
-| Team Alias | Project Title | Project Description |
-|-----------|---------------|---------------------|
-| [Alias]   | [Title]       | [Brief description] |
+| Team Alias | Project Title     | Project Description                              |
+|------------|-------------------|--------------------------------------------------|
+| Fab Five   | AllFootball       | A centralized sports database for all Football   |
+|            |                   | lovers that combines player, team, and historical|
+|            |                   | statistics with a community discussion platform, |
+|            |                   | allowing fans to easily access data and engage in|
+|            |                   | sports-related discussions in one place.         |
 
 Once your team alias is determined, update your repository URL and replace your username with your team alias. For 
 example, if my team alias is `overlords`, a repository originally named:
