@@ -78,7 +78,7 @@ Once the repository is cloned, each team member must:
 | Ben Nguyen        | bnguyen33@sfsu.edu     | bnguyen260645        | Developer           |
 | Philip Huang      | phuang@sfsu.edu        | ph-0629              | ph-0629             |
 | Zhao Jing         | zjing@sfsu.edu         | Jz124432287          | Jz124432287         |
-| [Enter full name] | [Enter SFSU email]     | [Enter GitHub user]  | [Enter GitHub user] |
+| Alessandro        | asanhueza@sfsu.edu     | Friendly-Ale         | Friendly-Ale        |
 | [Enter full name] | [Enter SFSU email]     | [Enter GitHub user]  | [Enter GitHub user] |
 | [Enter full name] | [Enter SFSU email]     | [Enter GitHub user]  | [Enter GitHub user] |
 
