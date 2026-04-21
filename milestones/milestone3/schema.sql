@@ -110,7 +110,7 @@ CREATE TABLE IF NOT EXISTS `Stadium` (
   `city` VARCHAR(45) NULL,
   `capacity` INT NULL,
   `nation_id` INT NOT NULL,
-  `team_id` INT NOT NULL,
+  `team_id` INT NULL,
   PRIMARY KEY (`stadium_id`),
   INDEX `fk_stadium_nation_idx` (`nation_id` ASC) VISIBLE,
   INDEX `fk_stadium_team_id_idx` (`team_id` ASC) VISIBLE,
@@ -510,6 +510,7 @@ CREATE TABLE IF NOT EXISTS `Draft Pick` (
   `draft_id` INT NOT NULL,
   `player_id` INT NOT NULL,
   `team_id` INT NOT NULL,
+  `pick_number` INT NOT NULL,
   PRIMARY KEY (`draftpick_id`),
   CONSTRAINT `fk_draft_season`
     FOREIGN KEY (`draftpick_id`)
