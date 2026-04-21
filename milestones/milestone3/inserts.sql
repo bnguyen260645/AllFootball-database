@@ -335,3 +335,11 @@ INSERT INTO `draft pick` (draftpick_id, draft_id, player_id, team_id, pick_numbe
 (3, 1, 3, 3, 3),
 (4, 1, 4, 4, 4),
 (5, 1, 5, 5, 5);
+
+-- Manchester United (league 1) vs Liverpool (league 1), season 1 (league 1) -> should PASS
+ INSERT INTO `Match` (match_date, home_team_id, away_team_id, stadium_id, league_id, season_id, sport_id)
+ VALUES ('2021-01-01', 1, 2, 1, 1, 1, 1);
+
+-- Test: Invalid insert (Real Madrid is La Liga, but season 1 is Premier League) -> should FAIL
+INSERT INTO `Match` (match_date, home_team_id, away_team_id, stadium_id, league_id, season_id, sport_id)
+VALUES ('2021-01-02', 3, 2, 3, 1, 1, 1);
