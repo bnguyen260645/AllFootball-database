@@ -192,3 +192,120 @@ CREATE TRIGGER UNREGISTERED_PREDICTION_TRG BEFORE INSERT ON Prediction
                 SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'You must be registered to create a prediction';
             END IF;
         END;
+
+
+-- Business Rule #9: Forum Content and Interaction Management
+-- Implemented by Zhao Jing
+
+-- Business Rule #9: Forum Content and Interaction Management
+-- Implemented by Zhao Jing
+
+DELIMITER $$
+
+DROP TRIGGER IF EXISTS DUPLICATE_COMMENT_LIKE_TRG$$
+
+CREATE TRIGGER DUPLICATE_COMMENT_LIKE_TRG
+BEFORE INSERT ON CommentLikes
+FOR EACH ROW
+BEGIN
+    IF EXISTS (
+        SELECT 1
+        FROM CommentLikes cl
+        WHERE cl.user_id = NEW.user_id
+          AND cl.comment_id = NEW.comment_id
+    ) THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'A user cannot like the same comment more than once';
+    END IF;
+END$$
+
+DELIMITER ;
+
+-- Business Rule #7: League and Season Data Consistency
+-- Implemented by Ali Coklu
+
+DELIMITER $$
+
+DROP TRIGGER IF EXISTS LEAGUE_SEASON_MATCH_INSERT_TRG$$
+
+CREATE TRIGGER LEAGUE_SEASON_MATCH_INSERT_TRG
+BEFORE INSERT ON `Match`
+FOR EACH ROW
+BEGIN
+    DECLARE home_league INT;
+    DECLARE away_league INT;
+    DECLARE season_league INT;
+
+    -- Get league of home team
+    SELECT league_id INTO home_league
+    FROM `Team`
+    WHERE team_id = NEW.home_team_id;
+
+    -- Get league of away team
+    SELECT league_id INTO away_league
+    FROM `Team`
+    WHERE team_id = NEW.away_team_id;
+
+    -- Get league of the season
+    SELECT league_id INTO season_league
+    FROM `Season`
+    WHERE season_id = NEW.season_id;
+
+    -- Home team must belong to the same league as the season
+    IF home_league != season_league THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Home team does not belong to the league of this season';
+    END IF;
+
+    -- Away team must belong to the same league as the season
+    IF away_league != season_league THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Away team does not belong to the league of this season';
+    END IF;
+
+END$$
+
+DROP TRIGGER IF EXISTS LEAGUE_SEASON_MATCH_UPDATE_TRG$$
+
+CREATE TRIGGER LEAGUE_SEASON_MATCH_UPDATE_TRG
+BEFORE UPDATE ON `Match`
+FOR EACH ROW
+BEGIN
+    DECLARE home_league INT;
+    DECLARE away_league INT;
+    DECLARE season_league INT;
+
+    SELECT league_id INTO home_league
+    FROM `Team`
+    WHERE team_id = NEW.home_team_id;
+
+    SELECT league_id INTO away_league
+    FROM `Team`
+    WHERE team_id = NEW.away_team_id;
+
+    SELECT league_id INTO season_league
+    FROM `Season`
+    WHERE season_id = NEW.season_id;
+
+    IF home_league != season_league THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Home team does not belong to the league of this season';
+    END IF;
+
+    IF away_league != season_league THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Away team does not belong to the league of this season';
+    END IF;
+
+END$$
+
+DELIMITER ;
+
+-- Test: Valid insert (both teams in Premier League, season is Premier League)
+-- Manchester United (league 1) vs Liverpool (league 1), season 1 (league 1) -> should PASS
+-- INSERT INTO `Match` (match_date, home_team_id, away_team_id, stadium_id, league_id, season_id, sport_id)
+-- VALUES ('2021-01-01', 1, 2, 1, 1, 1, 1);
+
+-- Test: Invalid insert (Real Madrid is La Liga, but season 1 is Premier League) -> should FAIL
+-- INSERT INTO `Match` (match_date, home_team_id, away_team_id, stadium_id, league_id, season_id, sport_id)
+-- VALUES ('2021-01-02', 3, 2, 3, 1, 1, 1);

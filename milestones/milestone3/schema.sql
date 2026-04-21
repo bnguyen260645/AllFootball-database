@@ -1150,6 +1150,27 @@ CREATE TABLE IF NOT EXISTS `Owner` (
     ON UPDATE CASCADE)
 ENGINE = InnoDB;
 
+-- Implemented by Zhao Jing
+DROP TABLE IF EXISTS `CommentLikes`;
+
+CREATE TABLE IF NOT EXISTS `CommentLikes` (
+  `user_id` INT NOT NULL,
+  `comment_id` INT NOT NULL,
+  `liked_at` DATETIME DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`user_id`, `comment_id`),
+  INDEX `fk_commentlikes_user_idx` (`user_id` ASC) VISIBLE,
+  INDEX `fk_commentlikes_comment_idx` (`comment_id` ASC) VISIBLE,
+  CONSTRAINT `fk_commentlikes_user`
+    FOREIGN KEY (`user_id`)
+    REFERENCES `Registered User` (`user_id`)
+    ON DELETE CASCADE
+    ON UPDATE CASCADE,
+  CONSTRAINT `fk_commentlikes_comment`
+    FOREIGN KEY (`comment_id`)
+    REFERENCES `Comments` (`comment_id`)
+    ON DELETE CASCADE
+    ON UPDATE CASCADE
+) ENGINE = InnoDB;
 
 SET SQL_MODE=@OLD_SQL_MODE;
 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;

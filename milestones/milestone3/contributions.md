@@ -48,7 +48,7 @@
 - For the initial version 1, added 3 rules to business_rules.pdf.
 - After feedback, came up with a better draft of business rules that we could work upon.
 - Was in constant talks with the team in order to gain approval and apply feedback from professor. 
-- Implemented Rule #8 from business_rules_updated.pdf and added justification and explanation for it on m3.pdf.
+- Implemented Rule #9 from business_rules_updated.pdf and added justification and explanation for it on m3.pdf.
 
 
 ## Member 6 - Allesandro Sanhueza
