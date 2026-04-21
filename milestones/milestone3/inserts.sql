@@ -3,33 +3,39 @@ USE AllFootball;
 -- -----------------------------------------------------
 -- Sport
 -- -----------------------------------------------------
-INSERT INTO Sport (sport_name) VALUES
-('Football');
+INSERT INTO `sport` (`sport_id`, `sport_name`) VALUES
+(1, 'Soccer');
 
 -- -----------------------------------------------------
 -- Nation
 -- -----------------------------------------------------
-INSERT INTO Nation (nation_name, continent) VALUES
-('United States', 'North America'),
-('Canada', 'North America'),
-('Mexico', 'North America'),
-('England', 'Europe'),
-('Germany', 'Europe');
+INSERT INTO `nation` (`nation_id`, `nation_name`, `continent`) VALUES
+(1, 'England', 'Europe'),
+(2, 'Spain', 'Europe'),
+(3, 'Germany', 'Europe'),
+(4, 'Italy', 'Europe'),
+(5, 'France', 'Europe'),
+(6, 'United States of America', 'North America');
 
 -- -----------------------------------------------------
 -- League
 -- -----------------------------------------------------
-INSERT INTO League (league_name, sport_id, nation_id) VALUES
-('National Football League', 1, 1),
-('Canadian Football League', 1, 2);
+INSERT INTO `league` (`league_id`, `league_name`, `sport_id`, `nation_id`) VALUES
+(1, 'Premier League', 1, 1),
+(2, 'La Liga', 1, 2),
+(3, 'Bundesliga', 1, 3),
+(4, 'Serie A', 1, 4),
+(5, 'Ligue 1', 1, 5);
 
 -- -----------------------------------------------------
 -- Season
 -- -----------------------------------------------------
-INSERT INTO Season (season_year, start_date, end_date, league_id) VALUES
-('2025', '2025-09-05', '2026-02-10', 1),
-('2026', '2026-09-03', '2027-02-14', 1),
-('2025', '2025-06-10', '2025-11-22', 2);
+INSERT INTO `Season` (`season_id`, `season_year`, `start_date`, `end_date`, `league_id`) VALUES
+(1, '2020-2021', '2020-09-12', '2021-05-23', 1),
+(2, '2021-2022', '2021-08-13', '2022-05-22', 1),
+(3, '2022-2023', '2022-08-05', '2023-05-28', 1),
+(4, '2023-2024', '2023-08-11', '2024-05-19', 1),
+(5, '2024-2025', '2024-08-16', '2025-05-25', 1);
 
 -- -----------------------------------------------------
 -- Person
@@ -270,3 +276,62 @@ INSERT INTO Fans (user_id) VALUES
 -- LeagueTeams, Corrdinator, HeadCoach, AssistantCoach,
 -- MatchReferee, MatchStat, Injury, Injury History, FanTeams, Draft Pick
 -- -----------------------------------------------------
+
+INSERT INTO `stadium` (`stadium_id`, `team_id`, `nation_id`, `stadium_name`, `city`, `capacity`) VALUES
+(1, NULL, 1, 'Old Trafford', 'Manchester', 74879),
+(2, NULL, 1, 'Anfield', 'Liverpool', 61276),
+(3, NULL, 2, 'Santiago Bernabeu', 'Madrid', 81044),
+(4, NULL, 2, 'Camp Nou', 'Barcelona', 99354),
+(5, NULL, 3, 'Allianz Arena', 'Munich', 75024),
+(6, NULL, 3, 'Signal Iduna Park', 'Dortmund', 81365),
+(7, NULL, 4, 'Allianz Stadium', 'Turin', 41507),
+(8, NULL, 4, 'San Siro', 'Milan', 75923),
+(9, NULL, 5, 'Parc des Princes', 'Paris', 47929),
+(10, NULL, 5, 'Groupama Stadium', 'Lyon', 59186);
+
+INSERT INTO `team` (`team_id`, `team_name`, `nation_id`, `stadium_id`, `league_id`) VALUES
+(1, 'Manchester United', 1, 1, 1),
+(2, 'Liverpool', 1, 2, 1),
+(3, 'Real Madrid', 2, 3, 2),
+(4, 'Barcelona', 2, 4, 2),
+(5, 'Bayern Munich', 3, 5, 3),
+(6, 'Borussia Dortmund', 3, 6, 3),
+(7, 'Juventus', 4, 7, 4),
+(8, 'AC Milan', 4, 8, 4),
+(9, 'Paris Saint-Germain', 5, 9, 5),
+(10, 'Lyon', 5, 10, 5);
+
+UPDATE `stadium` SET `team_id` = 1 WHERE `stadium_id` = 1;
+UPDATE `stadium` SET `team_id` = 2 WHERE `stadium_id` = 2;
+UPDATE `stadium` SET `team_id` = 3 WHERE `stadium_id` = 3;
+UPDATE `stadium` SET `team_id` = 4 WHERE `stadium_id` = 4;
+UPDATE `stadium` SET `team_id` = 5 WHERE `stadium_id` = 5;
+UPDATE `stadium` SET `team_id` = 6 WHERE `stadium_id` = 6;
+UPDATE `stadium` SET `team_id` = 7 WHERE `stadium_id` = 7;
+UPDATE `stadium` SET `team_id` = 8 WHERE `stadium_id` = 8;
+UPDATE `stadium` SET `team_id` = 9 WHERE `stadium_id` = 9;
+UPDATE `stadium` SET `team_id` = 10 WHERE `stadium_id` = 10;
+
+
+INSERT INTO FavoriteTeams (user_id, team_id) VALUES
+(1, 1),
+(1, 2),
+
+(2, 2),
+(2, 3),
+
+(3, 1),
+(3, 3),
+
+(4, 4),
+(4, 5),
+
+(5, 1),
+(5, 5);
+
+INSERT INTO `draft pick` (draftpick_id, draft_id, player_id, team_id, pick_number) VALUES
+(1, 1, 1, 1, 1),
+(2, 1, 2, 2, 2),
+(3, 1, 3, 3, 3),
+(4, 1, 4, 4, 4),
+(5, 1, 5, 5, 5);
