@@ -73,7 +73,9 @@ CREATE TABLE IF NOT EXISTS `Team` (
   `team_id` INT NOT NULL AUTO_INCREMENT,
   `team_name` VARCHAR(100) NOT NULL,
   `nation_id` INT NOT NULL,
-  `stadium_id` INT NOT NULL,
+-- Changed this to just INT because I can't add a stadium because I can't add a team, and it
+-- is just an infinite loop of both not being able to use each other.
+  `stadium_id` INT,
   `league_id` INT NOT NULL,
   PRIMARY KEY (`team_id`),
   INDEX `fk_team_nation_idx` (`nation_id` ASC) VISIBLE,
@@ -186,7 +188,11 @@ CREATE TABLE IF NOT EXISTS `Player` (
   `nation_id` INT NOT NULL,
   `person_id` INT NOT NULL,
   `sport_id` INT NOT NULL,
-  PRIMARY KEY (`player_id`, `person_id`),
+  PRIMARY KEY (`player_id`),
+-- Had to remove person_id as a primary key because Contracts doesn't reference it.
+-- I can add the reference, but that's more work and I have to see what my team
+-- thinks.
+-- We already have the person_id as the foreign key too.
   INDEX `fk_player_nation_idx` (`nation_id` ASC) VISIBLE,
   INDEX `fk_player_person_id_idx` (`person_id` ASC) VISIBLE,
   INDEX `fk_player_sport_id_idx` (`sport_id` ASC) VISIBLE,
