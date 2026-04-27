@@ -18,9 +18,9 @@
 # `types` for each column, such as `Integer`, `String`, `Boolean`, etc.
 #
 
-from api.columns import Column
-from api.datatypes import Integer, String, Boolean
-from api.base import Base
+from orm.columns import Column
+from orm.datatypes import Integer, String, Boolean
+from orm.base import Base
 from datetime import date
 
 class Artist(Base):

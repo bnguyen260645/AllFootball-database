@@ -30,8 +30,8 @@
 # inherit the methods for database interaction.
 
 
-from api.db_connectors import MySQL
-from api.columns import Column
+from orm.db_connectors import MySQL
+from orm.columns import Column
 
 
 
@@ -157,7 +157,7 @@ class Base:
             connection.close()
             cursor.close()
 
-   @classmethod
+    @classmethod
     def delete(cls, id):
         """Delete a record from the database by its ID.
 
@@ -289,13 +289,21 @@ class Base:
     @classmethod
     def where(cls, **conditions):
         """Add WHERE conditions to a query.
+        
 
         TODO:
             - This method should help in adding WHERE conditions to any SELECT query.
             - Build the WHERE clause dynamically based on the given conditions (e.g., `WHERE column = value`).
             - Return the generated WHERE condition string.
         """
-        pass
+        if not conditions:
+            return ""
+
+        where_parts = []
+        for column in conditions.keys():
+            where_parts.append(f"{column} = %s")
+
+        return "WHERE " + " AND ".join(where_parts)
 
     @classmethod
     def having(cls, **conditions):
@@ -317,7 +325,10 @@ class Base:
             - Construct the GROUP BY clause dynamically based on the provided columns (e.g., `GROUP BY column1, column2`).
             - Return the generated GROUP BY condition string.
         """
-        pass
+        if not columns:
+            return ""
+
+        return "GROUP BY " + ", ".join(columns)
 
     @classmethod
     def table_descriptor(cls):
