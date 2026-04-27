@@ -16,7 +16,8 @@ print(album)
 # get all albums from the database
 #albums = Album.all()
 
-
+print(Album.where(title="new album", year_released=2000))
+print(Album.group_by("year_released"))
 
 
 

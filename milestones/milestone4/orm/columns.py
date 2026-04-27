@@ -35,7 +35,7 @@
 #
 #   The ORM will use these `Column` instances to define the table schema and generate the
 #   corresponding SQL for table creation, validation, and foreign key enforcement.
-from api.datatypes import Integer, Boolean, String
+from orm.datatypes import Integer, Boolean, String
 
 
 class Column:
