@@ -157,7 +157,7 @@ class Base:
             connection.close()
             cursor.close()
 
-    @classmethod
+   @classmethod
     def delete(cls, id):
         """Delete a record from the database by its ID.
 
@@ -167,6 +167,27 @@ class Base:
             - Ensure the connection and cursor are properly closed after the operation.
             - Commit the transaction if successful; rollback if there's an error.
         """
+        table = cls.table_descriptor()
+        pk = cls.primary_key()
+
+        query = f"DELETE FROM {table} WHERE {pk} = %s"
+
+        connection, cursor = MySQL.instance()
+
+        try:
+            cursor.execute(query, (id,))
+            connection.commit()
+
+        except Exception as e:
+            # handle errors and any rollbacks
+            connection.rollback()
+            raise e
+
+        finally:
+            # close components to avoid memory leaks
+            connection.close()
+            cursor.close()
+
         pass
 
     @classmethod
@@ -230,6 +251,27 @@ class Base:
             - Ensure the connection and cursor are properly closed after the operation.
             - Commit the transaction if successful; rollback if there's an error.
         """
+
+        table_descriptor = cls.table_descriptor()
+
+        connection, cursor = MySQL.instance()
+
+        query = f"CREATE SCHEMA {table_descriptor}"
+
+        try:
+            cursor.execute(query)
+            connection.commit()
+
+        except Exception as e:
+            # handle errors and any rollbacks
+            connection.rollback()
+            raise e
+
+        finally:
+            # close components to avoid memory leaks
+            connection.close()
+            cursor.close()
+
         pass
 
     @classmethod
