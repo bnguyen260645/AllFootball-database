@@ -230,7 +230,31 @@ class Base:
             - Ensure the connection and cursor are properly closed after the operation.
             - Return the results as instances of the model.
         """
-        pass
+        table = cls.table_descriptor()
+
+        # Base query
+        query = f"SELECT * FROM {table}"
+
+        values = []
+        if filters:
+            where_clause = cls.where(**filters)
+            query += f" {where_clause}"
+            values = list(filters.values())
+
+        connection, cursor = MySQL.instance()
+
+        try:
+            cursor.execute(query, values)
+            results = cursor.fetchall()
+
+            return [cls(**row) for row in results]
+
+        except Exception as e:
+            raise e
+
+        finally:
+            connection.close()
+            cursor.close()
 
     @classmethod
     #cls is essentially the class that you are sending in.
@@ -314,7 +338,16 @@ class Base:
             - Construct the HAVING clause dynamically (useful when performing aggregate functions).
             - Return the generated HAVING condition string.
         """
-        pass
+        if not conditions:
+            return ""
+
+        having_parts = []
+
+        for column, condition in conditions.items():
+            # condition is expected like "> 5", "< 10", "= 3"
+            having_parts.append(f"{column} {condition}")
+
+        return "HAVING " + " AND ".join(having_parts)
 
     @classmethod
     def group_by(cls, *columns):
