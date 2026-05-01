@@ -71,8 +71,33 @@ class Album(Base):
     #def __repr__(self):
         #return f"Album(album_id: {self.album_id}, title: {self.title}, year_released: {self.year_released})"
 
+class League(Base):
+    __name__ = "League"
 
+    league_id = Column(Integer, primary_key=True, auto_increment=True)
+    league_name = Column(String, nullable=False)
+    sport_id = Column(
+        Integer,
+        nullable=False,
+        foreign_key="Sport(sport_id)",
+        on_delete="CASCADE",
+        on_update="CASCADE"
+    )
+    nation_id = Column(
+        Integer,
+        nullable=False,
+        foreign_key="Nation(nation_id)",
+        on_delete="CASCADE",
+        on_update="CASCADE"
+    )
 
+    def __repr__(self):
+        return (
+            f"League(league_id: {self.__dict__.get('league_id', None)}, "
+            f"league_name: {self.league_name}, "
+            f"sport_id: {self.sport_id}, "
+            f"nation_id: {self.nation_id})"
+        )
 
 
 
