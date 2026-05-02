@@ -22,6 +22,7 @@ from orm.columns import Column
 from orm.datatypes import Integer, String, Boolean
 from orm.base import Base
 from datetime import date
+from orm.relations import Relation
 
 class Artist(Base):
     # match exactly the name of your table (case-sensitive)
@@ -70,6 +71,58 @@ class Album(Base):
 
     #def __repr__(self):
         #return f"Album(album_id: {self.album_id}, title: {self.title}, year_released: {self.year_released})"
+
+class Track(Base):
+    __name__ = "Track"
+
+    track_id = Column(Integer, primary_key=True)
+    title = Column(String, nullable=False)
+    album_id = Column(Integer, nullable=False, foreign_key=True)
+    artist_id = Column(Integer, nullable=False, foreign_key=True)
+    genre_id = Column(Integer, nullable=False, foreign_key=True)
+
+    album_object = Relation(model_name='Album',
+                            foreign_key='album_id',
+                            backreference='track',
+                            lazy=False)
+    artist_object = Relation(model_name='Artist',
+                             foreign_key='artist_id',
+                             backreference='artist',
+                             lazy=True)
+
+
+class Team(Base):
+    __name__ = "Team"
+    team_name = Column(String, nullable=False)
+
+    team_id = Column(Integer, primary_key=True, auto_increment=True)
+    stadium_id = Column(Integer, nullable=False, foreign_key=True, on_delete="CASCADE", on_update="CASCADE")
+    league_id = Column(Integer, nullable=False, foreign_key=True, on_delete="CASCADE", on_update="CASCADE")
+    nation_id = Column(Integer, nullable=False, foreign_key=True, on_delete="CASCADE", on_update="CASCADE")
+
+    stadium_object = Relation(model_name="Stadium",
+                                foreign_key="stadium_id",
+                                backreference="stadium",
+                                lazy=True)
+
+    league_object = Relation(model_name="League",
+                              foreign_key="league_id",
+                              backreference="league",
+                              lazy=True)
+
+    nation_object = Relation(model_name="Nation",
+                             foreign_key="nation_id",
+                             backreference="nation",
+                             lazy=True)
+
+    def __repr__(self):
+        return (
+            f"Team(team_id: {self.team_id}, "
+            f"team_name: {self.team_name}, "
+            f"stadium_id: {self.stadium_id}, "
+            f"league_id: {self.league_id}, "
+            f"nation_id: {self.nation_id})"
+        )
 
 class League(Base):
     __name__ = "League"
