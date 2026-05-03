@@ -153,5 +153,45 @@ class League(Base):
         )
 
 
+class Match(Base):
+    __name__ = "Match"
 
+    match_id = Column(Integer, primary_key=True, auto_increment=True)
+    
+    sport_id = Column(
+        Integer,
+        nullable=False,
+        foreign_key="Sport(sport_id)",
+        on_delete="CASCADE",
+        on_update="CASCADE"
+    )
+    stadium_id = Column(
+        Integer,
+        nullable=False,
+        foreign_key="Nation(nation_id)",
+        on_delete="CASCADE",
+        on_update="CASCADE"
+    )
+    league_id = Column(
+        Integer,
+        nullable=False,
+        foreign_key="League(league_id)",
+        on_delete="CASCADE",
+        on_update="CASCADE"
+    )
+    season_id = Column(
+        Integer,
+        nullable=False,
+        foreign_key="Season(season_id)",
+        on_delete="CASCADE",
+        on_update="CASCADE"
+    )
 
+    def __repr__(self):
+        return (
+            f"Match(match_id: {self.match_id}, "
+            f"sport_id: {self.sport_id}, "
+            f"stadium_id: {self.stadium_id}, "
+            f"league_id: {self.league_id}, "
+            f"season_id: {self.season_id})"
+        )
