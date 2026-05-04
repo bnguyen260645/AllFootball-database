@@ -28,18 +28,24 @@
 #   The ORM will use the data types (Integer, String, Boolean, Date) to validate values and generate
 #   SQL queries when interacting with the database.
 
+import re
+from datetime import datetime
+
 class Integer:
     def __init__(self, type="INTEGER", length=None):
         self.type = type
         self.length = length
 
-    # TODO: Implement a method to validate if the integer type is within valid ranges (e.g., for different database systems)
-    def validate(self):
-        pass
+    def validate(self, value):
+        if value is None:
+            return True
+        if not isinstance(value, int):
+            raise ValueError("Value must be an integer")
 
-    # TODO: Implement a method to get the SQL representation of the integer type (e.g., "INTEGER", "TINYINT", ...)
     def to_sql(self):
-        pass
+        if self.length:
+            return f"{self.type}({self.length})"
+        return self.type
 
 
 class String:
@@ -47,13 +53,24 @@ class String:
         self.type = type
         self.length = length
 
-    # TODO: Implement a method to validate if the length is a positive integer and within valid database constraints
-    def validate_length(self):
-        pass
+    def validate(self, value):
+        if value is None:
+            return True
 
-    # TODO: Implement a method to get the SQL representation of the string type, including length if provided (e.g., "TEXT(255), VARCHAR(255), CHAR(2) ...")
+        if not isinstance(value, str):
+            raise ValueError("Value must be a string")
+
+        if self.length is not None:
+            if not isinstance(self.length, int) or self.length <= 0:
+                raise ValueError("Length must be a positive integer")
+
+        return True
+
     def to_sql(self):
-        pass
+        if self.length:
+            return f"VARCHAR({self.length})"
+        return self.type
+
 
 class Float:
     def __init__(self, type='FLOAT'):
@@ -83,13 +100,24 @@ class Date:
     def __init__(self, type='DATE'):
         self.type = type
 
-    # TODO: Implement a method to validate if the date type is correctly formatted (e.g., for DATE: "YYYY-MM-DD")
-    def validate(self):
-        pass
+    def validate(self, value):
+        if value is None:
+            return True
 
-    # TODO: Implement a method to get the SQL representation of the date type (e.g., "DATE", "TIMESTAMP", "DATETIME"...)
+        if not isinstance(value, str):
+            raise ValueError("Date must be a string in YYYY-MM-DD format")
+
+        # Simple format check
+        try:
+            datetime.strptime(value, "%Y-%m-%d")
+        except ValueError:
+            raise ValueError("Invalid date format, expected YYYY-MM-DD")
+
+        return True
+
     def to_sql(self):
-        pass
+        return self.type
+
 
 class Blob:
     def __init__(self):

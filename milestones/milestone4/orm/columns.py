@@ -119,7 +119,7 @@ class Column:
         if self.primary_key:
             sql_string += "PRIMARY KEY"
 
-        if self.nullable:
+        if not self.nullable:
             sql_string += " NOT NULL"
 
         if self.unique:
