@@ -195,3 +195,37 @@ class Match(Base):
             f"league_id: {self.league_id}, "
             f"season_id: {self.season_id})"
         )
+
+    class Player(Base):
+
+        player_id = Column(Integer, primary_key=True, auto_increment=True)
+
+        first_name = Column(String, nullable=False)
+        last_name = Column(String, nullable=False)
+        date_of_birth = Column(Date, nullable=True)
+
+        jersey_num = Column(Integer, nullable=True)
+
+        position_id = Column(
+            Integer,
+            nullable=True,
+            foreign_key="Position(position_id)",
+            on_delete="NO ACTION",
+            on_update="NO ACTION"
+        )
+
+        nation_id = Column(Integer, foreign_key="Nation(nation_id)", nullable=False)
+        person_id = Column(Integer, foreign_key="Person(person_id)", nullable=False)
+        sport_id = Column(Integer, foreign_key="Sport(sport_id)", nullable=False)
+
+        def __repr__(self):
+            return (
+                f"Player(player_id: {self.player_id}, "
+                f"first_name: {self.first_name}, "
+                f"last_name: {self.last_name}, "
+                f"jersey_num: {self.jersey_num}, "
+                f"position_id: {self.position_id}, "
+                f"nation_id: {self.nation_id}, "
+                f"person_id: {self.person_id}, "
+                f"sport_id: {self.sport_id})"
+            )
