@@ -308,7 +308,94 @@ class Base:
             - Ensure the connection and cursor are properly closed after the operation.
             - Return the joined results.
         """
-        pass
+        if not isinstance(models, (list, tuple)):
+            models = [models]
+
+        join_models = [m for m in models if m is not None]
+        if not join_models:
+            return cls.all()
+
+        all_models = [cls] + join_models
+
+        def _parse_fk_reference(reference):
+            # Expected format: "TableName(column_name)"
+            if not isinstance(reference, str):
+                return None, None
+            if "(" not in reference or ")" not in reference:
+                return None, None
+            table_name = reference.split("(", 1)[0].strip()
+            column_name = reference.split("(", 1)[1].split(")", 1)[0].strip()
+            return table_name, column_name
+
+        def _find_join_condition(left_model, right_model):
+            left_table = left_model.table_descriptor()
+            right_table = right_model.table_descriptor()
+
+            # Try: left has FK -> right
+            for left_col_name, left_col in left_model.columns().items():
+                ref_table, ref_column = _parse_fk_reference(left_col.foreign_key)
+                if ref_table == right_table and ref_column:
+                    return f"{left_table}.{left_col_name} = {right_table}.{ref_column}"
+
+            # Try: right has FK -> left
+            for right_col_name, right_col in right_model.columns().items():
+                ref_table, ref_column = _parse_fk_reference(right_col.foreign_key)
+                if ref_table == left_table and ref_column:
+                    return f"{right_table}.{right_col_name} = {left_table}.{ref_column}"
+
+            # Fallback: shared key name
+            shared = set(left_model.columns().keys()) & set(right_model.columns().keys())
+            if shared:
+                col_name = sorted(shared)[0]
+                return f"{left_table}.{col_name} = {right_table}.{col_name}"
+
+            # Fallback: <other_table_pk> naming convention (e.g., league_id)
+            left_pk = left_model.primary_key()
+            right_pk = right_model.primary_key()
+
+            if left_pk in right_model.columns():
+                return f"{left_table}.{left_pk} = {right_table}.{left_pk}"
+            if right_pk in left_model.columns():
+                return f"{left_table}.{right_pk} = {right_table}.{right_pk}"
+
+            return None
+
+        base_table = cls.table_descriptor()
+        select_parts = []
+        for model in all_models:
+            table = model.table_descriptor()
+            for col_name in model.columns().keys():
+                select_parts.append(f"{table}.{col_name} AS `{table}__{col_name}`")
+
+        query = f"SELECT {', '.join(select_parts)} FROM {base_table}"
+
+        joined = [cls]
+        for model in join_models:
+            condition = None
+            for candidate in joined:
+                condition = _find_join_condition(candidate, model)
+                if condition is not None:
+                    break
+
+            if condition is None:
+                raise ValueError(
+                    f"Unable to infer join condition between "
+                    f"{model.table_descriptor()} and existing joined models."
+                )
+
+            query += f" INNER JOIN {model.table_descriptor()} ON {condition}"
+            joined.append(model)
+
+        connection, cursor = MySQL.instance()
+
+        try:
+            cursor.execute(query)
+            return cursor.fetchall()
+        except Exception as e:
+            raise e
+        finally:
+            connection.close()
+            cursor.close()
 
     @classmethod
     def where(cls, **conditions):
@@ -391,6 +478,5 @@ class Base:
             if column.is_primary_key():
                 return name
         return 'id'
-
 
 
