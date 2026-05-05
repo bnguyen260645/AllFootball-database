@@ -77,24 +77,32 @@ class Float:
         self.type = type
 
     # TODO: Implement a method to validate if the float type fits the allowed precision for the database (e.g., not exceeding maximum limits)
-    def validate(self):
-        pass
+    def validate(self, value):
+        if value is None:
+            return True
+        if not isinstance(value, float):
+            raise ValueError("Value must be a float")
+        return True
 
     # TODO: Implement a method to get the SQL representation of the float type (e.g., "REAL")
     def to_sql(self):
-        pass
+        self.type
 
 class Boolean:
     def __init__(self):
         self.type = "BOOLEAN"
 
     # TODO: Implement a method to validate if the boolean type is correctly represented (should only allow True, False, or NULL)
-    def validate(self):
-        pass
+    def validate(self, value):
+        if value is None:
+            return True
+        if not isinstance(value, bool):
+            raise ValueError("Value must be a boolean")
+        return True
 
     # TODO: Implement a method to get the SQL representation of the boolean type (e.g., "BOOLEAN")
     def to_sql(self):
-        pass
+        return self.type
 
 class Date:
     def __init__(self, type='DATE'):
@@ -124,9 +132,13 @@ class Blob:
         self.type = "BLOB"
 
     # TODO: Implement a method to validate if the BLOB type is appropriately used for binary data storage
-    def validate(self):
-        pass
+    def validate(self, value):
+        if value is None:
+            return True
+        if not isinstance(value, bytes):
+            raise ValueError("Value must be a bytes object")
+        return True
 
-    # TODO: Implement a method to get the SQL representation of the BLOB type (e.g., "BLOB")
+    # TODO Implement a method to get the SQL representation of the BLOB type (e.g., "BLOB")
     def to_sql(self):
-        pass
+        return self.type
