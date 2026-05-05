@@ -272,17 +272,46 @@ class Base:
             cursor.close()
             connection.close()
 
+
+## Implemented by Ali Coklu
     @classmethod
     def join(cls, models):
-        """Join multiple models to organize your data.
 
-        TODO:
-            - Open a connection and cursor.
-            - Construct the appropriate `JOIN` SQL query to combine data from multiple models.
-            - Ensure the connection and cursor are properly closed after the operation.
-            - Return the joined results.
-        """
-        pass
+        base_table = cls.table_descriptor()
+        query = f"SELECT * FROM {base_table}"
+
+        for model in models:
+            joined_table = model.table_descriptor()
+            joined_pk = model.primary_key()
+
+            fk = None
+            for col_name in cls.columns():
+                if col_name == joined_pk:
+                    fk = col_name
+                    break
+
+            if fk is None:
+                raise ValueError(
+                    f"No foreign key found on {base_table} referencing {joined_table}. "
+                    f"Expected a column named '{joined_pk}'."
+                )
+
+            query += f" INNER JOIN {joined_table} ON {base_table}.{fk} = {joined_table}.{joined_pk}"
+
+        connection, cursor = MySQL.instance()
+
+        try:
+            cursor.execute(query)
+            results = cursor.fetchall()
+            return results
+
+        except Exception as e:
+            raise e
+
+        finally:
+            connection.close()
+            cursor.close()
+
 
     @classmethod
     def where(cls, **conditions):

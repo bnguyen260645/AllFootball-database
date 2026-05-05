@@ -35,39 +35,80 @@ class Migrations:
 
     @classmethod
     def add_column(cls, table_name, column_name, column_type):
-        """Add a new column to an existing table.
+        """Add a new column to an existing table."""
+        conn = None
+        cursor = None
+        try:
+            conn = cls.get_connection()
+            cursor = conn.cursor()
 
-        TODO:
-            - Open a new connection and cursor.
-            - Construct an `ALTER TABLE` SQL query to add the new column to the table.
-            - Ensure the connection and cursor are properly closed after the operation.
-            - Commit the transaction if successful, and rollback on failure.
-        """
-        pass
+            query = f"ALTER TABLE {table_name} ADD COLUMN {column_name} {column_type};"
+            cursor.execute(query)
+
+            conn.commit()
+            print(f"Column '{column_name}' added to '{table_name}' successfully.")
+
+        except Exception as e:
+            if conn:
+                conn.rollback()
+            print(f"Error adding column '{column_name}' to '{table_name}': {e}")
+
+        finally:
+            if cursor:
+                cursor.close()
+            if conn:
+                conn.close()
 
     @classmethod
     def remove_column(cls, table_name, column_name):
-        """Remove a column from an existing table.
+        conn = None
+        cursor = None
+        try:
+            conn = cls.get_connection()
+            cursor = conn.cursor()
 
-        TODO:
-            - Open a new connection and cursor.
-            - Construct an `ALTER TABLE` SQL query to drop the column from the table.
-            - Ensure the connection and cursor are properly closed after the operation.
-            - Commit the transaction if successful, and rollback on failure.
-        """
-        pass
+            query = f"ALTER TABLE {table_name} DROP COLUMN {column_name};"
+            cursor.execute(query)
+
+            conn.commit()
+            print(f"Column '{column_name}' removed from '{table_name}' successfully.")
+
+        except Exception as e:
+            if conn:
+                conn.rollback()
+            print(f"Error removing column '{column_name}' from '{table_name}': {e}")
+
+        finally:
+            if cursor:
+                cursor.close()
+            if conn:
+                conn.close()
 
     @classmethod
     def rename_column(cls, table_name, old_column_name, new_column_name):
-        """Rename a column in an existing table.
+        """Rename a column in an existing table."""
+        conn = None
+        cursor = None
+        try:
+            conn = cls.get_connection()
+            cursor = conn.cursor()
 
-        TODO:
-            - Open a new connection and cursor.
-            - Construct an `ALTER TABLE` SQL query to rename the column.
-            - Ensure the connection and cursor are properly closed after the operation.
-            - Commit the transaction if successful, and rollback on failure.
-        """
-        pass
+            query = f"ALTER TABLE {table_name} RENAME COLUMN {old_column_name} TO {new_column_name};"
+            cursor.execute(query)
+
+            conn.commit()
+            print(f"Column '{old_column_name}' renamed to '{new_column_name}' in '{table_name}'.")
+
+        except Exception as e:
+            if conn:
+                conn.rollback()
+            print(f"Error renaming column in '{table_name}': {e}")
+
+        finally:
+            if cursor:
+                cursor.close()
+            if conn:
+                conn.close()
 
     @classmethod
     def change_column_type(cls, table_name, column_name, new_column_type):

@@ -24,6 +24,7 @@
 ### Contributions
 - Version 1: None
 - For Version 2, implemented Season and Registered User models in models.py.
+- Implemented join in base.py
 
 ## Member 3 – Ben Nguyen
 
@@ -54,3 +55,4 @@
 
 ### Contributions
 - Version 1: None
+- Version 2: None
