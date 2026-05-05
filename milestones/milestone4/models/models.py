@@ -19,10 +19,11 @@
 #
 
 from orm.columns import Column
-from orm.datatypes import Integer, String, Boolean
+from orm.datatypes import Integer, String, Float, Boolean, Date, Blob
 from orm.base import Base
 from datetime import date
 from orm.relations import Relation
+
 
 class Artist(Base):
     # match exactly the name of your table (case-sensitive)
@@ -38,6 +39,7 @@ class Artist(Base):
     def __repr__(self):
         return f"Artist(artist_id: {self.artist_id}, name: {self.name})"
 
+
 class Album(Base):
     __name__ = "Album"
     album_id = Column(Integer, primary_key=True)
@@ -45,32 +47,29 @@ class Album(Base):
     year_released = Column(Integer, nullable=False)
 
     def __repr__(self):
-        #testing to_sql()
-        #return self.album_id.to_sql()
+        # testing to_sql()
+        # return self.album_id.to_sql()
 
-        #testing validate_type()
-        #return "True" if self.album_id.validate_type() else "False"
+        # testing validate_type()
+        # return "True" if self.album_id.validate_type() else "False"
 
-        #testing to_dict()
-        #return str(self.album_id.to_dict())
+        # testing to_dict()
+        # return str(self.album_id.to_dict())
 
-        #testing get_constraint()
-        #return self.album_id.get_constraints()
+        # testing get_constraint()
+        # return self.album_id.get_constraints()
 
-        #testing is_foreign_key
+        # testing is_foreign_key
         return str(self.album_id.is_foreign_key())
-
-
-
 
     # derived attribute
     @property
     def age(self):
         return date.today().year - self.year_released
 
+    # def __repr__(self):
+    # return f"Album(album_id: {self.album_id}, title: {self.title}, year_released: {self.year_released})"
 
-    #def __repr__(self):
-        #return f"Album(album_id: {self.album_id}, title: {self.title}, year_released: {self.year_released})"
 
 class Track(Base):
     __name__ = "Track"
@@ -96,19 +95,19 @@ class Team(Base):
     team_name = Column(String, nullable=False)
 
     team_id = Column(Integer, primary_key=True, auto_increment=True)
-    stadium_id = Column(Integer, nullable=False, foreign_key=True, on_delete="CASCADE", on_update="CASCADE")
-    league_id = Column(Integer, nullable=False, foreign_key=True, on_delete="CASCADE", on_update="CASCADE")
-    nation_id = Column(Integer, nullable=False, foreign_key=True, on_delete="CASCADE", on_update="CASCADE")
+    stadium_id = Column(Integer, nullable=False, foreign_key="Stadium(stadium_id)", on_delete="CASCADE",on_update="CASCADE")
+    league_id = Column(Integer, nullable=False, foreign_key="League(league_id)", on_delete="CASCADE", on_update="CASCADE")
+    nation_id = Column(Integer, nullable=False, foreign_key="Nation(nation_id)", on_delete="CASCADE", on_update="CASCADE")
 
     stadium_object = Relation(model_name="Stadium",
-                                foreign_key="stadium_id",
-                                backreference="stadium",
-                                lazy=True)
+                              foreign_key="stadium_id",
+                              backreference="stadium",
+                              lazy=True)
 
     league_object = Relation(model_name="League",
-                              foreign_key="league_id",
-                              backreference="league",
-                              lazy=True)
+                             foreign_key="league_id",
+                             backreference="league",
+                             lazy=True)
 
     nation_object = Relation(model_name="Nation",
                              foreign_key="nation_id",
@@ -123,6 +122,7 @@ class Team(Base):
             f"league_id: {self.league_id}, "
             f"nation_id: {self.nation_id})"
         )
+
 
 class League(Base):
     __name__ = "League"
@@ -144,6 +144,16 @@ class League(Base):
         on_update="CASCADE"
     )
 
+    sport_object = Relation(model_name="Sport",
+                            foreign_key="sport_id",
+                            backreference="sport",
+                            lazy=True)
+
+    nation_object = Relation(model_name="Nation",
+                             foreign_key="nation_id",
+                             backreference="nation",
+                             lazy=True)
+
     def __repr__(self):
         return (
             f"League(league_id: {self.__dict__.get('league_id', None)}, "
@@ -153,5 +163,172 @@ class League(Base):
         )
 
 
+class Season(Base):
+    __name__ = "Season"
+
+    season_id = Column(Integer, primary_key=True, auto_increment=True)
+    season_year = Column(String, nullable=False)
+    start_date = Column(Date, nullable=True)
+    end_date = Column(Date, nullable=True)
+    league_id = Column(
+        Integer,
+        nullable=False,
+        foreign_key="League(league_id)",
+        on_delete="CASCADE",
+        on_update="CASCADE"
+    )
+
+    league_object = Relation(model_name="League",
+                             foreign_key="league_id",
+                             backreference="league",
+                             lazy=True)
+
+    def __repr__(self):
+        return (
+            f"Season(season_id: {self.season_id}, "
+            f"season_year: {self.season_year}, "
+            f"start_date: {self.start_date}, "
+            f"end_date: {self.end_date}, "
+            f"league_id: {self.league_id})"
+        )
 
 
+class RegisteredUser(Base):
+    __name__ = "Registered User"
+
+    user_id = Column(
+        Integer,
+        primary_key=True,
+        auto_increment=True,
+        foreign_key="User(user_id)",
+        on_delete="NO ACTION",
+        on_update="CASCADE"
+    )
+    date_joined = Column(Date, nullable=True)
+
+    user_object = Relation(model_name="User",
+                           foreign_key="user_id",
+                           backreference="user",
+                           lazy=True)
+
+    def __repr__(self):
+        return f"RegisteredUser(user_id: {self.user_id}, date_joined: {self.date_joined})"
+
+
+class Match(Base):
+    __name__ = "Match"
+
+    match_id = Column(Integer, primary_key=True, auto_increment=True)
+
+    sport_id = Column(
+        Integer,
+        nullable=False,
+        foreign_key="Sport(sport_id)",
+        on_delete="CASCADE",
+        on_update="CASCADE"
+    )
+    stadium_id = Column(
+        Integer,
+        nullable=False,
+        foreign_key="Stadium(stadium_id)",
+        on_delete="CASCADE",
+        on_update="CASCADE"
+    )
+    league_id = Column(
+        Integer,
+        nullable=False,
+        foreign_key="League(league_id)",
+        on_delete="CASCADE",
+        on_update="CASCADE"
+    )
+    season_id = Column(
+        Integer,
+        nullable=False,
+        foreign_key="Season(season_id)",
+        on_delete="CASCADE",
+        on_update="CASCADE"
+    )
+
+    sport_object = Relation(model_name="Sport",
+                            foreign_key="sport_id",
+                            backreference="sport",
+                            lazy=True)
+
+    stadium_object = Relation(model_name="Stadium",
+                              foreign_key="stadium_id",
+                              backreference="stadium",
+                              lazy=True)
+
+    league_object = Relation(model_name="League",
+                             foreign_key="league_id",
+                             backreference="league",
+                             lazy=True)
+
+    season_object = Relation(model_name="Season",
+                             foreign_key="season_id",
+                             backreference="season",
+                             lazy=True)
+
+    def __repr__(self):
+        return (
+            f"Match(match_id: {self.match_id}, "
+            f"sport_id: {self.sport_id}, "
+            f"stadium_id: {self.stadium_id}, "
+            f"league_id: {self.league_id}, "
+            f"season_id: {self.season_id})"
+        )
+
+
+class Player(Base):
+    player_id = Column(Integer, primary_key=True, auto_increment=True)
+
+    first_name = Column(String, nullable=False)
+    last_name = Column(String, nullable=False)
+    date_of_birth = Column(Date, nullable=True)
+
+    jersey_num = Column(Integer, nullable=True)
+
+    position_id = Column(
+        Integer,
+        nullable=True,
+        foreign_key="Position(position_id)",
+        on_delete="NO ACTION",
+        on_update="NO ACTION"
+    )
+
+    nation_id = Column(Integer, foreign_key="Nation(nation_id)", nullable=False)
+    person_id = Column(Integer, foreign_key="Person(person_id)", nullable=False)
+    sport_id = Column(Integer, foreign_key="Sport(sport_id)", nullable=False)
+
+    position_object = Relation(model_name="Position",
+                               foreign_key="position_id",
+                               backreference="position",
+                               lazy=True)
+
+    nation_object = Relation(model_name="Nation",
+                             foreign_key="nation_id",
+                             backreference="nation",
+                             lazy=True)
+
+    person_object = Relation(model_name="Person",
+                             foreign_key="person_id",
+                             backreference="person",
+                             lazy=True)
+
+    sport_object = Relation(model_name="Sport",
+                            foreign_key="sport_id",
+                            backreference="sport",
+                            lazy=True)
+
+    def __repr__(self):
+        return (
+            f"Player(player_id: {self.player_id}, "
+            f"first_name: {self.first_name}, "
+            f"last_name: {self.last_name}, "
+            f"date_of_birth: {self.date_of_birth}, "
+            f"jersey_num: {self.jersey_num}, "
+            f"position_id: {self.position_id}, "
+            f"nation_id: {self.nation_id}, "
+            f"person_id: {self.person_id}, "
+            f"sport_id: {self.sport_id})"
+        )
