@@ -259,7 +259,6 @@ class Base:
         connection, cursor = MySQL.instance()
 
         query = f"CREATE SCHEMA IF NOT EXISTS {table_descriptor}"
-        print("Executing SQL:", query)
 
         try:
             cursor.execute(query)

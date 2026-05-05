@@ -96,9 +96,9 @@ class Team(Base):
     team_name = Column(String, nullable=False)
 
     team_id = Column(Integer, primary_key=True, auto_increment=True)
-    stadium_id = Column(Integer, nullable=False, foreign_key=True, on_delete="CASCADE", on_update="CASCADE")
-    league_id = Column(Integer, nullable=False, foreign_key=True, on_delete="CASCADE", on_update="CASCADE")
-    nation_id = Column(Integer, nullable=False, foreign_key=True, on_delete="CASCADE", on_update="CASCADE")
+    stadium_id = Column(Integer, nullable=False, foreign_key="Stadium(stadium_id)", on_delete="CASCADE", on_update="CASCADE")
+    league_id = Column(Integer, nullable=False, foreign_key="League(league_id)", on_delete="CASCADE", on_update="CASCADE")
+    nation_id = Column(Integer, nullable=False, foreign_key="Nation(nation_id)", on_delete="CASCADE", on_update="CASCADE")
 
     stadium_object = Relation(model_name="Stadium",
                                 foreign_key="stadium_id",
@@ -144,6 +144,16 @@ class League(Base):
         on_update="CASCADE"
     )
 
+    sport_object = Relation(model_name="Sport",
+                            foreign_key="sport_id",
+                            backreference="sport",
+                            lazy=True)
+
+    nation_object = Relation(model_name="Nation",
+                             foreign_key="nation_id",
+                             backreference="nation",
+                             lazy=True)
+
     def __repr__(self):
         return (
             f"League(league_id: {self.__dict__.get('league_id', None)}, "
@@ -167,6 +177,11 @@ class Season(Base):
         on_update="CASCADE"
     )
 
+    league_object = Relation(model_name="League",
+                             foreign_key="league_id",
+                             backreference="league",
+                             lazy=True)
+
     def __repr__(self):
         return (
             f"Season(season_id: {self.season_id}, "
@@ -189,6 +204,11 @@ class RegisteredUser(Base):
     )
     date_joined = Column(Date, nullable=True)
 
+    user_object = Relation(model_name="User",
+                           foreign_key="user_id",
+                           backreference="user",
+                           lazy=True)
+
     def __repr__(self):
         return f"RegisteredUser(user_id: {self.user_id}, date_joined: {self.date_joined})"
 
@@ -210,7 +230,7 @@ class Match(Base):
     stadium_id = Column(
         Integer,
         nullable=False,
-        foreign_key="Nation(nation_id)",
+        foreign_key="Stadium(stadium_id)",
         on_delete="CASCADE",
         on_update="CASCADE"
     )
@@ -229,6 +249,26 @@ class Match(Base):
         on_update="CASCADE"
     )
 
+    sport_object = Relation(model_name="Sport",
+                            foreign_key="sport_id",
+                            backreference="sport",
+                            lazy=True)
+
+    stadium_object = Relation(model_name="Stadium",
+                              foreign_key="stadium_id",
+                              backreference="stadium",
+                              lazy=True)
+
+    league_object = Relation(model_name="League",
+                             foreign_key="league_id",
+                             backreference="league",
+                             lazy=True)
+
+    season_object = Relation(model_name="Season",
+                             foreign_key="season_id",
+                             backreference="season",
+                             lazy=True)
+
     def __repr__(self):
         return (
             f"Match(match_id: {self.match_id}, "
@@ -239,6 +279,8 @@ class Match(Base):
         )
 
 class Player(Base):
+    __name__ = "Player"
+
     player_id = Column(Integer, primary_key=True, auto_increment=True)
 
     first_name = Column(String, nullable=False)
@@ -258,6 +300,26 @@ class Player(Base):
     nation_id = Column(Integer, foreign_key="Nation(nation_id)", nullable=False)
     person_id = Column(Integer, foreign_key="Person(person_id)", nullable=False)
     sport_id = Column(Integer, foreign_key="Sport(sport_id)", nullable=False)
+
+    position_object = Relation(model_name="Position",
+                               foreign_key="position_id",
+                               backreference="position",
+                               lazy=True)
+
+    nation_object = Relation(model_name="Nation",
+                             foreign_key="nation_id",
+                             backreference="nation",
+                             lazy=True)
+
+    person_object = Relation(model_name="Person",
+                             foreign_key="person_id",
+                             backreference="person",
+                             lazy=True)
+
+    sport_object = Relation(model_name="Sport",
+                            foreign_key="sport_id",
+                            backreference="sport",
+                            lazy=True)
 
     def __repr__(self):
         return (
