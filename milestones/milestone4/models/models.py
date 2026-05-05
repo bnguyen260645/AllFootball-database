@@ -197,6 +197,8 @@ class Match(Base):
     __name__ = "Match"
 
     match_id = Column(Integer, primary_key=True, auto_increment=True)
+
+    match_date = Column(Date, nullable=True)
     
     sport_id = Column(
         Integer,
