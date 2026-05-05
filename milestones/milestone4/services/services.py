@@ -1,3 +1,5 @@
+from enum import nonmember
+
 from models.models import League, Team, Match
 
 
@@ -103,7 +105,7 @@ def build_match_object(match_id, sport_id, stadium_id, league_id, season_id):
         season_id=season_id
     )
 
-def create_match(match_id, sport_id, stadium_id, league_id, season_id):
+def create_match(match_id, sport_id, stadium_id, league_id, season_id, match_date):
     match = Match.create(
         match_id=match_id,
         sport_id=sport_id,
@@ -111,6 +113,14 @@ def create_match(match_id, sport_id, stadium_id, league_id, season_id):
         league_id=league_id,
         season_id=season_id
     )
+
+
+    all_matches = Match.all()
+    for match in all_matches:
+        if match.match_date == match_date:
+            return None
+
+
     match.save()
     return match
 
