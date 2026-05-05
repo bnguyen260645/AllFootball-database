@@ -13,30 +13,44 @@
 ## Member 1 – Vedant Joshi
 
 ### Contributions
-- For the initial version 1, added 3 rules to business_rules.pdf. (1,2,3)
-- Was in constant talks with the team and professor in order to gain feedback from professor. 
+- For Version 1, implemented having() and query() methods in base.py.
+- For Version 2, implemented Player model in models.py. 
+- Implemented 3 datatypes (Integer,Date,String) to datatypes.py and debugged get_constraint in columns.py.
+- Was in constant talks with the team.
 
 
 ## Member 2 – Ali Coklu
 
 ### Contributions
-
+- Version 1: None
+- For Version 2, implemented Season and Registered User models in models.py.
 
 ## Member 3 – Ben Nguyen
 
 ### Contributions
+- For Version 1, implemented delete() and create_schema() methods in base.py.
+- For Version 2, implemented Team model in models.py. 
+- Implemented 3 datatypes (Float, Boolean, Blob) to datatypes.py and debugged get_constraint in columns.py.
+- Was in constant talks with the team.
 
 
 ## Member 4 – Philip Huang
 
 ### Contributions
-
+- For Version 1, imported initial structure from ORM lectures and fully implemented columns.py.
+- For Version 2, implemented Match model in models.py. 
+- Implemented approved Business Rule #4 Match Scheduling in services.py 
+- Was in constant talks with the team.
 
 ## Member 5 - Zhao Jing
 
 ### Contributions
-
+- For Version 1, implemented where() and group_by() methods in base.py.
+- For Version 2, implemented League model in models.py. 
+- Added a few League and Team services to services.py.
+- Was in constant talks with the team.
 
 ## Member 6 - Allesandro Sanhueza
 
 ### Contributions
+- Version 1: None
