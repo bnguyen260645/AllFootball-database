@@ -162,6 +162,45 @@ class League(Base):
             f"nation_id: {self.nation_id})"
         )
 
+class Season(Base):
+    __name__ = "Season"
+
+    season_id = Column(Integer, primary_key=True, auto_increment=True)
+    season_year = Column(String, nullable=False)
+    start_date = Column(Date, nullable=True)
+    end_date = Column(Date, nullable=True)
+    league_id = Column(
+        Integer,
+        nullable=False,
+        foreign_key="League(league_id)",
+        on_delete="CASCADE",
+        on_update="CASCADE"
+    )
+
+    def __repr__(self):
+        return (
+            f"Season(season_id: {self.season_id}, "
+            f"season_year: {self.season_year}, "
+            f"start_date: {self.start_date}, "
+            f"end_date: {self.end_date}, "
+            f"league_id: {self.league_id})"
+        )
+
+class RegisteredUser(Base):
+    __name__ = "Registered User"
+
+    user_id = Column(
+        Integer,
+        primary_key=True,
+        auto_increment=True,
+        foreign_key="User(user_id)",
+        on_delete="NO ACTION",
+        on_update="CASCADE"
+    )
+    date_joined = Column(Date, nullable=True)
+
+    def __repr__(self):
+        return f"RegisteredUser(user_id: {self.user_id}, date_joined: {self.date_joined})"
 
 class Season(Base):
     __name__ = "Season"

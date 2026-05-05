@@ -160,12 +160,6 @@ class Base:
     @classmethod
     def delete(cls, id):
         """Delete a record from the database by its ID.
-
-        TODO:
-            - Open a connection and cursor.
-            - Construct the `DELETE` SQL query to remove the record by its primary key (`id`).
-            - Ensure the connection and cursor are properly closed after the operation.
-            - Commit the transaction if successful; rollback if there's an error.
         """
         table = cls.table_descriptor()
         pk = cls.primary_key()
@@ -223,12 +217,6 @@ class Base:
     @classmethod
     def query(cls, **filters):
         """Query records based on filters.
-
-        TODO:
-            - Open a connection and cursor.
-            - Construct the `SELECT` SQL query using the provided filters as conditions.
-            - Ensure the connection and cursor are properly closed after the operation.
-            - Return the results as instances of the model.
         """
         table = cls.table_descriptor()
 
@@ -257,46 +245,33 @@ class Base:
             cursor.close()
 
     @classmethod
-    #cls is essentially the class that you are sending in.
     def create(cls, **attributes):
-        """Insert a new record in an existing schema without exposing the class constructor.
-        """
+        """Insert a new record in an existing schema without exposing the class constructor."""
         object = cls(**attributes)
-        #object._insert()
+        object._insert()
         return object
 
     @classmethod
     def create_schema(cls):
-        """Generate the schema for the model in the database.
-
-        TODO:
-            - Open a connection and cursor.
-            - Construct the `CREATE SCHEMA` SQL query using the provided descriptor.
-            - Ensure the connection and cursor are properly closed after the operation.
-            - Commit the transaction if successful; rollback if there's an error.
-        """
-
+        """Generate the schema for the model in the database."""
         table_descriptor = cls.table_descriptor()
 
         connection, cursor = MySQL.instance()
 
-        query = f"CREATE SCHEMA {table_descriptor}"
+        query = f"CREATE SCHEMA IF NOT EXISTS {table_descriptor}"
+        print("Executing SQL:", query)
 
         try:
             cursor.execute(query)
             connection.commit()
 
         except Exception as e:
-            # handle errors and any rollbacks
             connection.rollback()
             raise e
 
         finally:
-            # close components to avoid memory leaks
-            connection.close()
             cursor.close()
-
-        pass
+            connection.close()
 
     @classmethod
     def join(cls, models):
@@ -312,14 +287,7 @@ class Base:
 
     @classmethod
     def where(cls, **conditions):
-        """Add WHERE conditions to a query.
-        
 
-        TODO:
-            - This method should help in adding WHERE conditions to any SELECT query.
-            - Build the WHERE clause dynamically based on the given conditions (e.g., `WHERE column = value`).
-            - Return the generated WHERE condition string.
-        """
         if not conditions:
             return ""
 
@@ -331,13 +299,7 @@ class Base:
 
     @classmethod
     def having(cls, **conditions):
-        """Add HAVING conditions to a query.
 
-        TODO:
-            - This method should help in adding HAVING conditions to a query.
-            - Construct the HAVING clause dynamically (useful when performing aggregate functions).
-            - Return the generated HAVING condition string.
-        """
         if not conditions:
             return ""
 
@@ -351,13 +313,7 @@ class Base:
 
     @classmethod
     def group_by(cls, *columns):
-        """Add GROUP BY clauses to a query.
 
-        TODO:
-            - This method should help in adding GROUP BY clauses to any SELECT query.
-            - Construct the GROUP BY clause dynamically based on the provided columns (e.g., `GROUP BY column1, column2`).
-            - Return the generated GROUP BY condition string.
-        """
         if not columns:
             return ""
 
