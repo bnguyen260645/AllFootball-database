@@ -333,3 +333,74 @@ class Player(Base):
             f"person_id: {self.person_id}, "
             f"sport_id: {self.sport_id})"
         )
+
+
+class Forum(Base):
+    __name__ = "Forum"
+
+    forum_id = Column(Integer, primary_key=True, auto_increment=True)
+    user_id = Column(
+        Integer,
+        nullable=False,
+        foreign_key="Registered User(user_id)",
+        on_delete="CASCADE",
+        on_update="CASCADE"
+    )
+    title = Column(String, nullable=False)
+    content = Column(String, nullable=True)
+    created_at = Column(String, nullable=True)
+
+    user_object = Relation(model_name="Registered User",
+                           foreign_key="user_id",
+                           backreference="user",
+                           lazy=True)
+
+    def __repr__(self):
+        return (
+            f"Forum(forum_id: {self.forum_id}, "
+            f"user_id: {self.user_id}, "
+            f"title: {self.title}, "
+            f"content: {self.content}, "
+            f"created_at: {self.created_at})"
+        )
+
+
+class Comment(Base):
+    __name__ = "Comments"
+
+    comment_id = Column(Integer, primary_key=True, auto_increment=True)
+    forum_id = Column(
+        Integer,
+        nullable=False,
+        foreign_key="Forum(forum_id)",
+        on_delete="CASCADE",
+        on_update="CASCADE"
+    )
+    user_id = Column(
+        Integer,
+        nullable=False,
+        foreign_key="Registered User(user_id)",
+        on_delete="CASCADE",
+        on_update="CASCADE"
+    )
+    content = Column(String, nullable=False)
+    created_at = Column(Date, nullable=True)
+
+    forum_object = Relation(model_name="Forum",
+                            foreign_key="forum_id",
+                            backreference="forum",
+                            lazy=True)
+
+    user_object = Relation(model_name="Registered User",
+                           foreign_key="user_id",
+                           backreference="user",
+                           lazy=True)
+
+    def __repr__(self):
+        return (
+            f"Comment(comment_id: {self.comment_id}, "
+            f"forum_id: {self.forum_id}, "
+            f"user_id: {self.user_id}, "
+            f"content: {self.content}, "
+            f"created_at: {self.created_at})"
+        )
