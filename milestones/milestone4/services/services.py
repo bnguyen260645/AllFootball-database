@@ -1,4 +1,4 @@
-from models.models import League, Team
+from models.models import League, Team, Match
 
 
 # -------------------------
@@ -89,3 +89,33 @@ def get_all_teams():
     Get all Team records.
     """
     return Team.all()
+
+# -------------------------
+# Match Services
+# -------------------------
+
+def build_match_object(match_id, sport_id, stadium_id, league_id, season_id):
+    return Match.create(
+        match_id=match_id,
+        sport_id=sport_id,
+        stadium_id=stadium_id,
+        league_id=league_id,
+        season_id=season_id
+    )
+
+def create_match(match_id, sport_id, stadium_id, league_id, season_id):
+    match = Match.create(
+        match_id=match_id,
+        sport_id=sport_id,
+        stadium_id=stadium_id,
+        league_id=league_id,
+        season_id=season_id
+    )
+    match.save()
+    return match
+
+def get_match_by_id(match_id):
+    return Match.get(match_id)
+
+def get_all_matches():
+    return Match.all()
