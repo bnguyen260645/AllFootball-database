@@ -55,4 +55,6 @@
 
 ### Contributions
 - Version 1: None
-- Version 2: None
+- For Version 2, implemented Forum and Comment models in models.py.
+- Implemented 2 business rules (create_post and get_comments_for_post) in services.py.
+- Added tests for Forum and Comment models in test_forum_comment.py.

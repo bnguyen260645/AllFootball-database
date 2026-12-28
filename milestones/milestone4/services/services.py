@@ -1,6 +1,6 @@
 from enum import nonmember
 
-from models.models import League, Team, Match
+from models.models import League, Team, Match, Forum, Comment, RegisteredUser
 
 
 # -------------------------
@@ -129,3 +129,31 @@ def get_match_by_id(match_id):
 
 def get_all_matches():
     return Match.all()
+
+
+# -------------------------
+# Forum / Comment services
+# -------------------------
+
+def create_post(user_id, title, content):
+    """
+    Business rule: only registered users can create a forum post.
+    Returns None if the user_id does not belong to a registered user.
+    """
+    users = RegisteredUser.query(user_id=user_id)
+    if not users:
+        return None
+    post = Forum.create(
+        user_id=user_id,
+        title=title,
+        content=content
+    )
+    return post
+
+
+def get_comments_for_post(forum_id):
+    """
+    Business rule: retrieve all comments belonging to a specific forum post.
+    Returns an empty list if the post has no comments.
+    """
+    return Comment.query(forum_id=forum_id)
