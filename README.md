@@ -75,8 +75,10 @@ Once the repository is cloned, each team member must:
 |-------------------|------------------------|----------------------|---------------------|
 | Vedant Joshi      | vjoshi@sfsu.edu        | Desperado1736        | Team Lead           |
 | Ali Coklu         | acoklu@sfsu.edu        | CokluAli             | CokluAli            |
-| [Enter full name] | [Enter SFSU email]     | [Enter GitHub user]  | [Enter GitHub user] |
-| [Enter full name] | [Enter SFSU email]     | [Enter GitHub user]  | [Enter GitHub user] |
+| Ben Nguyen        | bnguyen33@sfsu.edu     | bnguyen260645        | Developer           |
+| Philip Huang      | phuang@sfsu.edu        | ph-0629              | ph-0629             |
+| Zhao Jing         | zjing@sfsu.edu         | Jz124432287          | Jz124432287         |
+| Alessandro        | asanhueza@sfsu.edu     | Friendly-Ale         | Friendly-Ale        |
 | [Enter full name] | [Enter SFSU email]     | [Enter GitHub user]  | [Enter GitHub user] |
 | [Enter full name] | [Enter SFSU email]     | [Enter GitHub user]  | [Enter GitHub user] |
 
@@ -89,9 +91,13 @@ Once the repository is cloned, each team member must:
 
 Once brainstormed and approved by the instructor, add your team alias and your project info.
 
-| Team Alias | Project Title | Project Description |
-|-----------|---------------|---------------------|
-| [Alias]   | [Title]       | [Brief description] |
+| Team Alias | Project Title     | Project Description                              |
+|------------|-------------------|--------------------------------------------------|
+| Fab Five   | AllFootball       | A centralized sports database for all Football   |
+|            |                   | lovers that combines player, team, and historical|
+|            |                   | statistics with a community discussion platform, |
+|            |                   | allowing fans to easily access data and engage in|
+|            |                   | sports-related discussions in one place.         |
 
 Once your team alias is determined, update your repository URL and replace your username with your team alias. For 
 example, if my team alias is `overlords`, a repository originally named:
